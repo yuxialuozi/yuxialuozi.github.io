@@ -1,0 +1,23 @@
+---
+import { tagHref, type BlogPost } from '../lib/posts';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+---
+
+{post.data.tags.length > 0 && (
+  <div class="article-meta">
+    <span class="article-meta__label">Tags</span>
+    <span class="article-meta__tags">
+      {post.data.tags.map((tag, index) => (
+        <span>
+          {index > 0 && <span aria-hidden="true"> / </span>}
+          <a href={tagHref(tag)}>#{tag}</a>
+        </span>
+      ))}
+    </span>
+  </div>
+)}

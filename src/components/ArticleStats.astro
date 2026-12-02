@@ -1,0 +1,21 @@
+---
+import type { ReadingStats } from '../lib/posts';
+
+interface Props {
+  stats: ReadingStats;
+  placement?: 'header' | 'footer';
+}
+
+const { stats, placement = 'footer' } = Astro.props;
+---
+
+<aside
+  class:list={['article-stats', `article-stats--${placement}`]}
+  aria-label="Article statistics"
+  title="Calculated from the rendered article body only. EN: English words; CN: Chinese characters; CHARS: non-whitespace characters; READ: estimated reading time."
+>
+  <span><span class="article-stats__label">EN</span> {stats.englishWords.toLocaleString('en-US')}</span>
+  <span><span class="article-stats__label">CN</span> {stats.chineseCharacters.toLocaleString('en-US')}</span>
+  <span><span class="article-stats__label">CHARS</span> {stats.characters.toLocaleString('en-US')}</span>
+  <span><span class="article-stats__label">READ</span> {stats.minutes} MIN</span>
+</aside>

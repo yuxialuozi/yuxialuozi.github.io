@@ -1,0 +1,35 @@
+---
+import PageHeader from '../../components/PageHeader.astro';
+import PostList from '../../components/PostList.astro';
+import { SITE } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { collectTags, getPublishedPosts, slugify } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const tags = collectTags(posts);
+
+  return [...tags.entries()].map(([tag, taggedPosts]) => ({
+    params: { tag: slugify(tag) },
+    props: { tag, posts: taggedPosts },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+const count = posts.length;
+---
+
+<BaseLayout
+  title={`#${tag} — ${SITE.title}`}
+  description={`${count} article${count === 1 ? '' : 's'} tagged ${tag}.`}
+>
+  <div class="page-stack">
+    <PageHeader
+      eyebrow="~/tags"
+      title={`#${tag}`}
+      description={`${count} article${count === 1 ? '' : 's'} with this tag.`}
+    />
+    <PostList posts={posts} />
+    <p class="taxonomy-note"><a href="/tags/">← All tags</a> · <a href="/blog/">All posts</a></p>
+  </div>
+</BaseLayout>

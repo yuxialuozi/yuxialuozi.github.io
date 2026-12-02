@@ -1,0 +1,43 @@
+---
+import PageHeader from '../../components/PageHeader.astro';
+import { CATEGORY_ORDER, SITE } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { categoryHref, collectCategories, getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+const categories = collectCategories(posts);
+const categoryNames = [...new Set([...CATEGORY_ORDER, ...categories.keys()])];
+---
+
+<BaseLayout
+  title={`Categories — ${SITE.title}`}
+  description="Browse technical articles by category: Linux, Backend, AI, Projects, and Notes."
+>
+  <div class="page-stack">
+    <PageHeader
+      eyebrow="~/categories"
+      title="Categories"
+      description="A small, stable set of topics. Categories may evolve as the archive grows."
+    />
+
+    <ul class="taxonomy-list">
+      {categoryNames.map((category) => (
+        <li class="taxonomy-item">
+          <div>
+            <a class="taxonomy-item__link" href={categoryHref(category)}>{category}</a>
+            <p class="taxonomy-item__description">
+              {category === 'Linux' && 'Arch Linux, system administration, kernels, and the command line.'}
+              {category === 'Backend' && 'Go, Java, databases, distributed systems, and tooling.'}
+              {category === 'AI' && 'AI coding, language models, and practical AI tools.'}
+              {category === 'Projects' && 'Personal projects and open-source work.'}
+              {category === 'Notes' && 'Technical notes and personal observations.'}
+            </p>
+          </div>
+          <span class="taxonomy-item__count">{String(categories.get(category)?.length ?? 0).padStart(2, '0')} posts</span>
+        </li>
+      ))}
+    </ul>
+
+    <p class="taxonomy-note"><a href="/tags/">Browse all tags →</a></p>
+  </div>
+</BaseLayout>

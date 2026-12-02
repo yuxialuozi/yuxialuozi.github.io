@@ -1,0 +1,97 @@
+---
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+import SEO from '../components/SEO.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  image?: string;
+  publishedTime?: string;
+}
+
+const {
+  title = `${SITE.title} — ${SITE.description}`,
+  description = SITE.description,
+  type,
+  image,
+  publishedTime,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} RSS`} href={`${SITE.url}/rss.xml`} />
+    <SEO title={title} description={description} type={type} image={image} publishedTime={publishedTime} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-shell">
+      <Header />
+      <main class="site-main" id="main-content">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+
+    <SearchDialog />
+
+    <script>
+      const setupArticleEnhancements = () => {
+        document.querySelectorAll<HTMLElement>('.prose pre').forEach((pre) => {
+          if (pre.querySelector('.code-copy')) return;
+
+          const code = pre.querySelector('code');
+          if (!code) return;
+
+          const button = document.createElement('button');
+          button.className = 'code-copy';
+          button.type = 'button';
+          button.textContent = 'COPY';
+          button.setAttribute('aria-label', 'Copy code');
+
+          button.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(code.textContent ?? '');
+              button.textContent = 'COPIED';
+              button.dataset.copied = 'true';
+              window.setTimeout(() => {
+                button.textContent = 'COPY';
+                delete button.dataset.copied;
+              }, 1600);
+            } catch {
+              button.textContent = 'FAILED';
+            }
+          });
+
+          pre.append(button);
+        });
+
+        document.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id], .prose h4[id]').forEach((heading) => {
+          if (heading.querySelector('.anchor-link')) return;
+
+          const link = document.createElement('a');
+          link.className = 'anchor-link';
+          link.href = `#${heading.id}`;
+          link.textContent = '#';
+          link.setAttribute('aria-label', `Link to ${heading.textContent?.trim() ?? 'section'}`);
+          heading.append(link);
+        });
+      };
+
+      setupArticleEnhancements();
+    </script>
+  </body>
+</html>

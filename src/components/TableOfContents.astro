@@ -1,0 +1,59 @@
+---
+import type { Heading } from '../lib/posts';
+
+interface Props {
+  headings: Heading[];
+}
+
+const headings = Astro.props.headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+{headings.length > 0 && (
+  <nav class="toc" aria-label="On this page" data-toc>
+    <p class="toc__title">On this page</p>
+    <ol class="toc__list">
+      {headings.map((heading) => (
+        <li class="toc__item" data-depth={heading.depth}>
+          <a class="toc__link" href={`#${heading.slug}`} data-toc-link={heading.slug}>{heading.text}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<script>
+  const setupToc = () => {
+    const toc = document.querySelector<HTMLElement>('[data-toc]');
+    if (!toc) return;
+
+    const links = new Map<string, HTMLAnchorElement>();
+    toc.querySelectorAll<HTMLAnchorElement>('[data-toc-link]').forEach((link) => {
+      links.set(link.dataset.tocLink ?? '', link);
+    });
+
+    const targets = [...links.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => Boolean(element));
+
+    if (targets.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+        if (visible.length === 0) return;
+
+        links.forEach((link) => link.removeAttribute('aria-current'));
+        const active = links.get(visible[0].target.id);
+        active?.setAttribute('aria-current', 'true');
+      },
+      { rootMargin: '-12% 0px -72% 0px', threshold: 0 },
+    );
+
+    targets.forEach((target) => observer.observe(target));
+  };
+
+  setupToc();
+</script>

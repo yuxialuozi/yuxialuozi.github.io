@@ -1,0 +1,63 @@
+---
+import PostList from '../components/PostList.astro';
+import { CATEGORY_ORDER, SITE } from '../data/site';
+import { projects } from '../data/projects';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { categoryHref, collectCategories, getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+const recentPosts = posts.slice(0, 3);
+const categories = collectCategories(posts);
+const categoryNames = [...new Set([...CATEGORY_ORDER, ...categories.keys()])];
+const featuredProject = projects[0];
+---
+
+<BaseLayout title={`${SITE.title} — Linux, Backend and AI`} description={SITE.description}>
+  <div class="page-stack">
+    <section class="home-hero" aria-labelledby="home-title">
+      <p class="home-hero__eyebrow">~/yuxialuozi</p>
+      <h1 id="home-title">Hello, World.</h1>
+      <p class="home-hero__lead">
+        A developer exploring <strong>Linux</strong>, <strong>Backend</strong> and <strong>AI</strong>.
+      </p>
+      <p class="home-hero__text">Writing about technology, projects and ideas.</p>
+      <nav class="home-actions" aria-label="Homepage links">
+        <a href="/blog/">Read the blog</a>
+        <a href={SITE.github} target="_blank" rel="noreferrer">GitHub</a>
+        <a href="/rss.xml">RSS</a>
+      </nav>
+    </section>
+
+    <div class="rule-label">Recent posts</div>
+    <PostList posts={recentPosts} variant="compact" />
+
+    <div class="home-columns">
+      <section aria-labelledby="home-categories">
+        <div class="rule-label" id="home-categories">Categories</div>
+        <ul class="category-list">
+          {categoryNames.map((category) => (
+            <li class="category-list__item">
+              <a href={categoryHref(category)}>{category}</a>
+              <span class="category-list__count">{String(categories.get(category)?.length ?? 0).padStart(2, '0')}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="home-projects">
+        <div class="rule-label" id="home-projects">Projects</div>
+        {featuredProject ? (
+          <article class="home-project">
+            <h2 class="home-project__title">
+              <a href="/projects/">{featuredProject.name}</a>
+            </h2>
+            <p>{featuredProject.description}</p>
+            <p class="home-project__stack">{featuredProject.stack.join(' / ')}</p>
+          </article>
+        ) : (
+          <p class="empty-state">No public projects yet.</p>
+        )}
+      </section>
+    </div>
+  </div>
+</BaseLayout>

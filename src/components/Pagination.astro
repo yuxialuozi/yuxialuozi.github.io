@@ -1,0 +1,67 @@
+---
+interface Props {
+  current: number;
+  total: number;
+}
+
+const { current, total } = Astro.props;
+const pageHref = (page: number) => (page <= 1 ? '/blog/' : `/blog/page/${page}/`);
+const pages = Array.from({ length: total }, (_, index) => index + 1);
+---
+
+{total > 1 && (
+  <nav class="pagination" aria-label="Blog pagination">
+    <div class="pagination__pages">
+      {pages.map((page) => (
+        <a
+          class:list={['pagination__link', { 'is-active': page === current }]}
+          href={pageHref(page)}
+          aria-current={page === current ? 'page' : undefined}
+        >
+          {page.toString().padStart(2, '0')}
+        </a>
+      ))}
+    </div>
+
+    <div class="pagination__directions">
+      {current > 1 && <a href={pageHref(current - 1)}>← Prev</a>}
+      {current < total && <a href={pageHref(current + 1)}>Next →</a>}
+    </div>
+  </nav>
+)}
+
+<style>
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+  }
+
+  .pagination__pages,
+  .pagination__directions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+  }
+
+  .pagination a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .pagination a:hover,
+  .pagination a.is-active {
+    color: var(--link);
+  }
+
+  .pagination a.is-active {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+</style>

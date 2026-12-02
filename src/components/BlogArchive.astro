@@ -1,0 +1,99 @@
+---
+import { CATEGORY_ORDER } from '../data/site';
+import { categoryHref, tagHref, type BlogPost } from '../lib/posts';
+import PageHeader from './PageHeader.astro';
+import Pagination from './Pagination.astro';
+import PostList from './PostList.astro';
+
+interface Props {
+  posts: BlogPost[];
+  categories: Map<string, BlogPost[]>;
+  tags: Map<string, BlogPost[]>;
+  page: number;
+  totalPages: number;
+}
+
+const { posts, categories, tags, page, totalPages } = Astro.props;
+const categoryNames = [...new Set([...CATEGORY_ORDER, ...categories.keys()])];
+const tagNames = [...tags.keys()].sort((a, b) => a.localeCompare(b, 'en'));
+---
+
+<PageHeader
+  eyebrow="~/blog"
+  title="Writing"
+  description="Notes on Linux, backend systems, AI tools, and the small details that make software easier to understand."
+/>
+
+<section class="archive" aria-label="Blog archive">
+  <div class="archive__filters">
+    <div class="filter-row">
+      <span class="filter-row__label">Category</span>
+      <a class:list={['filter-link', { 'is-active': page === 1 }]} href="/blog/">All</a>
+      {categoryNames.map((category) => (
+        <a class="filter-link" href={categoryHref(category)}>{category}</a>
+      ))}
+    </div>
+
+    {tagNames.length > 0 && (
+      <div class="filter-row filter-row--tags">
+        <span class="filter-row__label">Tags</span>
+        {tagNames.map((tag) => <a class="filter-link" href={tagHref(tag)}>#{tag}</a>)}
+      </div>
+    )}
+  </div>
+
+  <PostList posts={posts} />
+  <Pagination current={page} total={totalPages} />
+</section>
+
+<style>
+  .archive {
+    padding-top: 1.1rem;
+  }
+
+  .archive__filters {
+    display: grid;
+    gap: 0.35rem;
+    margin-bottom: 1.2rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    line-height: 1.7;
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.8rem;
+    align-items: baseline;
+  }
+
+  .filter-row__label {
+    min-width: 4.8rem;
+    color: var(--faint);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .filter-link {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .filter-link:hover,
+  .filter-link.is-active {
+    color: var(--link);
+  }
+
+  .filter-row--tags .filter-link {
+    color: #8e8e8e;
+  }
+
+  @media (max-width: 620px) {
+    .filter-row__label {
+      min-width: 100%;
+    }
+  }
+</style>

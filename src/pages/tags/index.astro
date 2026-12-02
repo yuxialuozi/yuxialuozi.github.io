@@ -1,0 +1,35 @@
+---
+import PageHeader from '../../components/PageHeader.astro';
+import { SITE } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { collectTags, getPublishedPosts, tagHref } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+const tags = collectTags(posts);
+const tagNames = [...tags.keys()].sort((a, b) => a.localeCompare(b, 'en'));
+---
+
+<BaseLayout
+  title={`Tags — ${SITE.title}`}
+  description="Browse the blog by tag."
+>
+  <div class="page-stack">
+    <PageHeader
+      eyebrow="~/tags"
+      title="Tags"
+      description="Keywords across the archive. Tags are intentionally lightweight and can overlap across categories."
+    />
+
+    <ul class="taxonomy-list">
+      {tagNames.map((tag) => (
+        <li class="taxonomy-item">
+          <a class="taxonomy-item__link" href={tagHref(tag)}>#{tag}</a>
+          <span class="taxonomy-item__count">{String(tags.get(tag)?.length ?? 0).padStart(2, '0')} posts</span>
+        </li>
+      ))}
+    </ul>
+
+    {tagNames.length === 0 && <p class="empty-state">No tags yet.</p>}
+    <p class="taxonomy-note"><a href="/categories/">Browse categories →</a> · <a href="/blog/">All posts</a></p>
+  </div>
+</BaseLayout>

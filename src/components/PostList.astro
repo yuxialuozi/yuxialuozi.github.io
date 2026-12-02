@@ -1,0 +1,177 @@
+---
+import {
+  categoryHref,
+  formatDate,
+  getReadingStats,
+  postHref,
+  tagHref,
+  type BlogPost,
+} from '../lib/posts';
+
+interface Props {
+  posts: BlogPost[];
+  variant?: 'default' | 'compact';
+}
+
+const { posts, variant = 'default' } = Astro.props;
+const rows = posts.map((post) => ({
+  post,
+  stats: getReadingStats(post.rendered?.html ?? ''),
+}));
+---
+
+{rows.length > 0 ? (
+  <ol class:list={['post-list', `post-list--${variant}`]}>
+    {rows.map(({ post, stats }) => (
+      <li class="post-list__item">
+        <article class="post-entry">
+          <div class="post-entry__meta">
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+            <span aria-hidden="true">/</span>
+            <a href={categoryHref(post.data.category)}>{post.data.category}</a>
+            <span aria-hidden="true">/</span>
+            <span>{stats.minutes} min read</span>
+          </div>
+
+          <h2 class="post-entry__title">
+            <a href={postHref(post)}>{post.data.title}</a>
+          </h2>
+
+          <p class="post-entry__description">{post.data.description}</p>
+
+          {variant === 'default' && post.data.tags.length > 0 && (
+            <p class="post-entry__tags">
+              {post.data.tags.map((tag) => <a href={tagHref(tag)}>#{tag}</a>)}
+            </p>
+          )}
+        </article>
+      </li>
+    ))}
+  </ol>
+) : (
+  <p class="empty-state">No posts found. // Nothing here yet.</p>
+)}
+
+<style>
+  .post-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post-list__item {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .post-entry {
+    padding: 1.65rem 0 1.75rem;
+  }
+
+  .post-entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.55rem;
+    margin-bottom: 0.55rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.035em;
+    line-height: 1.6;
+  }
+
+  .post-entry__meta a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .post-entry__meta a:hover {
+    color: var(--link);
+  }
+
+  .post-entry__title {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: clamp(1.05rem, 2vw, 1.32rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.45;
+  }
+
+  .post-entry__title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .post-entry__title a:hover {
+    color: var(--link);
+  }
+
+  .post-entry__description {
+    max-width: 65ch;
+    margin: 0.55rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+
+  .post-entry__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.85rem;
+    margin: 0.75rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.61rem;
+  }
+
+  .post-entry__tags a {
+    color: #8b8b8b;
+    text-decoration: none;
+  }
+
+  .post-entry__tags a:hover {
+    color: var(--link);
+  }
+
+  .post-list--compact .post-entry {
+    display: grid;
+    grid-template-columns: 6.2rem minmax(0, 1fr);
+    gap: 0.15rem 1rem;
+    padding: 1.05rem 0;
+  }
+
+  .post-list--compact .post-entry__meta {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-content: flex-start;
+    margin: 0;
+  }
+
+  .post-list--compact .post-entry__meta span:nth-of-type(n + 2),
+  .post-list--compact .post-entry__meta a,
+  .post-list--compact .post-entry__meta span:last-child {
+    display: none;
+  }
+
+  .post-list--compact .post-entry__title,
+  .post-list--compact .post-entry__description {
+    grid-column: 2;
+  }
+
+  .post-list--compact .post-entry__description {
+    margin-top: 0.15rem;
+  }
+
+  @media (max-width: 620px) {
+    .post-list--compact .post-entry {
+      display: block;
+    }
+
+    .post-list--compact .post-entry__meta {
+      display: flex;
+    }
+
+    .post-list--compact .post-entry__meta span:nth-of-type(n + 2) {
+      display: none;
+    }
+  }
+</style>
