@@ -180,15 +180,15 @@
     max-height: min(78vh, 46rem);
     margin: 12vh auto auto;
     padding: 0;
-    border: 1px solid #e2e2e2;
+    border: 1px solid var(--rule-strong);
     border-radius: 5px;
-    background: var(--bg);
+    background: var(--surface);
     color: var(--text);
-    box-shadow: 0 24px 80px rgba(20, 20, 20, 0.12);
+    box-shadow: var(--dialog-shadow);
   }
 
   .search-dialog::backdrop {
-    background: rgba(255, 255, 255, 0.74);
+    background: var(--backdrop-bg);
     backdrop-filter: blur(5px);
   }
 
@@ -217,7 +217,7 @@
   }
 
   .search-dialog__input::placeholder {
-    color: #a7a7a7;
+    color: var(--faint);
   }
 
   .search-dialog__close {

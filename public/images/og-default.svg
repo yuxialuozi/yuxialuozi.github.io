@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#ffffff"/>
-  <rect x="58" y="52" width="1084" height="526" fill="none" stroke="#eeeeee"/>
+  <rect width="1200" height="630" fill="#faf9f5"/>
+  <rect x="58" y="52" width="1084" height="526" fill="none" stroke="#e6ddcf"/>
   <g font-family="JetBrains Mono, IBM Plex Mono, monospace">
-    <text x="96" y="120" fill="#777777" font-size="18" letter-spacing="2">~/YUXIALUOZI</text>
-    <text x="96" y="284" fill="#242424" font-size="92" font-weight="700" letter-spacing="-5">Hello, World.</text>
-    <text x="100" y="354" fill="#555555" font-size="28">A developer exploring Linux, Backend and AI.</text>
-    <text x="100" y="402" fill="#888888" font-size="23">Writing about technology, projects and ideas.</text>
-    <line x1="96" y1="458" x2="1104" y2="458" stroke="#eeeeee"/>
-    <text x="96" y="505" fill="#3569a8" font-size="20">yuxialuozi.github.io</text>
-    <text x="1104" y="505" fill="#aaaaaa" font-size="18" text-anchor="end">WRITE LOCALLY / READ BEAUTIFULLY</text>
+    <text x="96" y="120" fill="#746a5e" font-size="18" letter-spacing="2">~/YUXIALUOZI</text>
+    <text x="96" y="284" fill="#2d2923" font-size="92" font-weight="700" letter-spacing="-5">Hello, World.</text>
+    <text x="100" y="354" fill="#4d463d" font-size="28">A developer exploring Linux, Backend and AI.</text>
+    <text x="100" y="402" fill="#746a5e" font-size="23">Writing about technology, projects and ideas.</text>
+    <line x1="96" y1="458" x2="1104" y2="458" stroke="#e6ddcf"/>
+    <text x="96" y="505" fill="#8b4f2a" font-size="20">yuxialuozi.github.io</text>
+    <text x="1104" y="505" fill="#a19688" font-size="18" text-anchor="end">WRITE LOCALLY / READ BEAUTIFULLY</text>
   </g>
 </svg>

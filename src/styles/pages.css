@@ -29,6 +29,31 @@
   line-height: 1.02;
 }
 
+.home-hero__char {
+  opacity: 0;
+  transition: opacity 40ms linear;
+}
+
+.home-hero__char.is-visible {
+  opacity: 1;
+}
+
+.home-hero__cursor {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.05em;
+  margin-right: -0.55ch;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: home-cursor-blink 1s step-end infinite;
+}
+
+@keyframes home-cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 .home-hero__lead {
   max-width: 54ch;
   margin: 2rem 0 0;

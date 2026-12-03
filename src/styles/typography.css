@@ -76,9 +76,9 @@
 .prose blockquote {
   margin: 1.75rem 0;
   padding: 1rem 1.25rem;
-  border-left: 2px solid #d8d8d8;
+  border-left: 2px solid var(--rule-strong);
   background: var(--quote-bg);
-  color: #555555;
+  color: var(--text-soft);
 }
 
 .prose blockquote > :last-child {
@@ -89,7 +89,7 @@
   padding: 0.12em 0.32em;
   border-radius: 3px;
   background: var(--code-bg);
-  color: #8b3a3a;
+  color: var(--code-text);
   font-family: var(--font-mono);
   font-size: 0.86em;
   overflow-wrap: anywhere;
@@ -98,7 +98,7 @@
 .prose pre {
   position: relative;
   margin: 1.8rem 0;
-  border: 1px solid #ededed;
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--code-bg) !important;
   font-family: var(--font-mono);
@@ -125,9 +125,9 @@
   right: 0.65rem;
   z-index: 2;
   padding: 0.22rem 0.45rem;
-  border: 1px solid #e3e3e3;
+  border: 1px solid var(--rule-strong);
   border-radius: 3px;
-  background: rgba(247, 247, 247, 0.94);
+  background: var(--code-copy-bg);
   color: var(--muted);
   font: 0.62rem/1.5 var(--font-mono);
   letter-spacing: 0.04em;
@@ -186,13 +186,13 @@
 }
 
 .prose th {
-  border-bottom-color: #dddddd;
+  border-bottom-color: var(--rule-strong);
   color: var(--text);
   font-weight: 650;
 }
 
 .prose tbody tr:hover {
-  background: #fcfcfc;
+  background: var(--surface-hover);
 }
 
 .prose hr {
@@ -201,7 +201,7 @@
 
 .prose .anchor-link {
   margin-left: 0.45rem;
-  color: #c4c4c4;
+  color: var(--faint);
   font-size: 0.72em;
   text-decoration: none;
   opacity: 0;

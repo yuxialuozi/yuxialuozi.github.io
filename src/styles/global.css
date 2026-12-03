@@ -5,17 +5,26 @@
 
 :root {
   color-scheme: light;
-  --bg: #ffffff;
-  --text: #242424;
-  --text-soft: #454545;
-  --muted: #777777;
-  --faint: #aaaaaa;
-  --rule: #eeeeee;
-  --link: #3569a8;
-  --link-hover: #214d83;
-  --code-bg: #f7f7f7;
-  --quote-bg: #fafafa;
-  --selection: #dce8f5;
+  --bg: #faf9f5;
+  --surface: #fbf7f0;
+  --surface-hover: #f1e9dc;
+  --text: #2d2923;
+  --text-soft: #4d463d;
+  --muted: #746a5e;
+  --faint: #a19688;
+  --rule: #e6ddcf;
+  --rule-strong: #d6c8b4;
+  --link: #8b4f2a;
+  --link-hover: #663618;
+  --code-bg: #efe7d9;
+  --code-text: #843c2f;
+  --quote-bg: #f1eadd;
+  --selection: #e5d3b8;
+  --header-bg: rgba(250, 249, 245, 0.94);
+  --header-rule: rgba(230, 221, 207, 0.82);
+  --backdrop-bg: rgba(250, 249, 245, 0.78);
+  --dialog-shadow: 0 24px 80px rgba(71, 52, 33, 0.14);
+  --code-copy-bg: rgba(239, 231, 217, 0.94);
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-reading: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, 'Times New Roman', serif;
   --page-max: 1180px;

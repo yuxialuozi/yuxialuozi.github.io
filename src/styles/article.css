@@ -129,7 +129,7 @@
 }
 
 .article-meta__divider {
-  color: #cccccc;
+  color: var(--rule-strong);
 }
 
 .toc {
@@ -215,11 +215,11 @@
 .article-stats span + span::before {
   content: '|';
   margin-right: 0.7rem;
-  color: #d2d2d2;
+  color: var(--rule-strong);
 }
 
 .article-stats__label {
-  color: #999999;
+  color: var(--faint);
 }
 
 .post-nav {

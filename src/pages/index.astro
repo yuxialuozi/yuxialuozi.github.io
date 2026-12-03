@@ -14,13 +14,13 @@ const featuredProject = projects[0];
 
 <BaseLayout title={`${SITE.title} — Linux, Backend and AI`} description={SITE.description}>
   <div class="page-stack">
-    <section class="home-hero" aria-labelledby="home-title">
-      <p class="home-hero__eyebrow">~/yuxialuozi</p>
-      <h1 id="home-title">Hello, World.</h1>
-      <p class="home-hero__lead">
+    <section class="home-hero" aria-labelledby="home-title" data-hero-typewriter>
+      <p class="home-hero__eyebrow" data-typewriter data-type-speed="32">~/yuxialuozi</p>
+      <h1 id="home-title" data-typewriter data-type-speed="72">Hello, World.</h1>
+      <p class="home-hero__lead" data-typewriter data-type-speed="14">
         A developer exploring <strong>Linux</strong>, <strong>Backend</strong> and <strong>AI</strong>.
       </p>
-      <p class="home-hero__text">Writing about technology, projects and ideas.</p>
+      <p class="home-hero__text" data-typewriter data-type-speed="14">Writing about technology, projects and ideas.</p>
       <nav class="home-actions" aria-label="Homepage links">
         <a href="/blog/">Read the blog</a>
         <a href={SITE.github} target="_blank" rel="noreferrer">GitHub</a>
@@ -60,4 +60,82 @@ const featuredProject = projects[0];
       </section>
     </div>
   </div>
+
+  <script>
+    const typewriterTargets = [...document.querySelectorAll<HTMLElement>('[data-typewriter]')];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (typewriterTargets.length > 0 && !reduceMotion) {
+      const hero = document.querySelector<HTMLElement>('[data-hero-typewriter]');
+      const cursor = document.createElement('span');
+      cursor.className = 'home-hero__cursor';
+      cursor.setAttribute('aria-hidden', 'true');
+
+      const wait = (milliseconds: number) =>
+        new Promise<void>((resolve) => window.setTimeout(resolve, milliseconds));
+
+      const splitText = (node: Node, characters: HTMLSpanElement[]) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const fragment = document.createDocumentFragment();
+
+          for (const character of node.textContent ?? '') {
+            const span = document.createElement('span');
+            span.className = 'home-hero__char';
+            span.textContent = character;
+            characters.push(span);
+            fragment.append(span);
+          }
+
+          node.parentNode?.replaceChild(fragment, node);
+          return;
+        }
+
+        [...node.childNodes].forEach((child) => splitText(child, characters));
+      };
+
+      const sequences = typewriterTargets.map((target) => {
+        const characters: HTMLSpanElement[] = [];
+        target.setAttribute('aria-label', target.textContent?.trim() ?? '');
+        splitText(target, characters);
+
+        return {
+          target,
+          characters,
+          speed: Number(target.dataset.typeSpeed ?? 32),
+        };
+      });
+
+      hero?.classList.add('is-typing');
+
+      void (async () => {
+        for (const { target, characters, speed } of sequences) {
+          if (characters.length === 0) continue;
+
+          characters[0].parentNode?.insertBefore(cursor, characters[0]);
+
+          for (let index = 0; index < characters.length; index += 1) {
+            const character = characters[index];
+            character.classList.add('is-visible');
+
+            const nextCharacter = characters[index + 1];
+            if (nextCharacter) {
+              nextCharacter.parentNode?.insertBefore(cursor, nextCharacter);
+            } else {
+              target.append(cursor);
+            }
+
+            const punctuationPause = /[,.]/u.test(character.textContent ?? '') ? 140 : 0;
+            await wait(speed + punctuationPause);
+          }
+
+          await wait(140);
+        }
+
+        hero?.classList.remove('is-typing');
+        hero?.classList.add('is-typed');
+        await wait(1600);
+        cursor.remove();
+      })();
+    }
+  </script>
 </BaseLayout>
