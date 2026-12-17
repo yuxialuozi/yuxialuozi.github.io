@@ -146,17 +146,23 @@
   color: var(--text);
 }
 
-.prose img {
+.prose img,
+.prose video {
   margin: 2rem auto;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
+}
+
+.prose video {
+  background: var(--surface);
 }
 
 .prose figure {
   margin: 2rem 0;
 }
 
-.prose figure img {
+.prose figure img,
+.prose figure video {
   margin: 0 auto;
 }
 
